@@ -69,3 +69,35 @@ export const recentTransactions = [
     date: '12 Dec 2026',
   },
 ]
+
+export const allTransactions = [
+  ...recentTransactions,
+  {
+    id: 'pay_PF0d5aR8wC04',
+    customerName: 'Kabir Mehta',
+    amount: '₹6,750',
+    status: 'Failed',
+    date: '11 Dec 2026',
+  },
+  {
+    id: 'pay_PE9z3xN6pV03',
+    customerName: 'Meera Krishnan',
+    amount: '₹1,890',
+    status: 'Success',
+    date: '11 Dec 2026',
+  },
+  {
+    id: 'pay_PE8v2mK1tH02',
+    customerName: 'Aditya Joshi',
+    amount: '₹9,500',
+    status: 'Pending',
+    date: '10 Dec 2026',
+  },
+  {
+    id: 'pay_PE7r4cB5qF01',
+    customerName: 'Divya Reddy',
+    amount: '₹5,400',
+    status: 'Success',
+    date: '10 Dec 2026',
+  },
+]
