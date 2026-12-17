@@ -7,6 +7,8 @@ const pageTitles = {
   '/': 'Dashboard',
   '/transactions': 'Transactions',
   '/payment': 'Payments',
+  '/success': 'Payment Status',
+  '/failed': 'Payment Status',
 }
 
 export default function DashboardLayout() {

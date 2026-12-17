@@ -101,3 +101,30 @@ export const allTransactions = [
     date: '10 Dec 2026',
   },
 ]
+
+const STORAGE_KEY = 'payflow_transactions'
+
+export function getStoredTransactions() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return []
+    const parsed = JSON.parse(raw)
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
+export function getTransactions() {
+  const stored = getStoredTransactions()
+  const existingIds = new Set(stored.map((txn) => txn.id))
+  const fallbackDummy = allTransactions.filter((txn) => !existingIds.has(txn.id))
+  return [...stored, ...fallbackDummy]
+}
+
+export function saveTransaction(transaction) {
+  const stored = getStoredTransactions()
+  const updated = [transaction, ...stored]
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(updated))
+  return updated
+}

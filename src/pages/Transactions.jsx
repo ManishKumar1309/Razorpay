@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { Search } from 'lucide-react'
 import TransactionTable from '../components/dashboard/TransactionTable'
-import { allTransactions } from '../data/mockData'
+import { getTransactions } from '../data/mockData'
 
 export default function Transactions() {
   const [searchQuery, setSearchQuery] = useState('')
+  const transactions = getTransactions()
 
   const normalizedQuery = searchQuery.trim().toLowerCase()
-  const filteredTransactions = allTransactions.filter((txn) => {
+  const filteredTransactions = transactions.filter((txn) => {
     if (!normalizedQuery) return true
     return (
       txn.id.toLowerCase().includes(normalizedQuery) ||
